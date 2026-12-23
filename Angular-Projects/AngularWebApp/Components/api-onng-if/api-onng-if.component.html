@@ -1,0 +1,21 @@
+<div class="container-fluid">
+<h3>Product information <button class="btn btn-success ms-2" (click)="OnPreviousClick()">&lt;</button><button class="btn btn-success ms-2" (click)="OnNextClick()">&gt;</button></h3>
+<dl class="w-50">
+<dt>Title</dt>
+<dd>{{product.title}}</dd>
+<dt>Price</dt>
+<dd>{{product.price}}</dd>
+<dt><button class="btn btn-primary" (click) = 'ButtonToggle()'>{{buttonText}}</button></dt>
+<dd>
+  <div *ngIf="true; then thenBlock"></div> 
+<ng-template #preview>
+    <h4>Preview</h4>
+    <img [src] = "product.image" height="200" width="200">
+</ng-template>
+<ng-template #description>
+  <h4>Description</h4>
+  <p>{{product.description}}</p>
+</ng-template>
+</dd>
+</dl>
+</div>

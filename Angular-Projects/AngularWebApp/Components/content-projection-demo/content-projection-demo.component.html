@@ -1,0 +1,10 @@
+<div class="container-fluid">
+    <h2>Content projection<button (click) = "OnToggleButton()">Toggle</button></h2>
+    <div *ngIf = "isVisible; then thenBlock else elseBlock">
+    </div>
+    <ng-template #firstBlock><p>First Block</p></ng-template>
+    
+    <ng-template #secondBlock><p>Second Block</p></ng-template>
+    
+    <ng-template #elseBlock><p>Else Block</p></ng-template>
+</div>

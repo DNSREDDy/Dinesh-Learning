@@ -1,0 +1,103 @@
+<div mat-dialog-title>
+  <h1>Employee form</h1>
+</div>
+
+<form [formGroup]="empForm" (ngSubmit)="onFormSubmit()">
+  
+<!--
+  FormGroup gets the values of the inputs which are associated with formControlName and 
+  bind those to empForm 
+-->
+
+<div mat-dialog-content class="content">
+  <div class="row">
+    <div class="col">
+ <mat-form-field appearance="outline">
+    <mat-label>FirstName</mat-label>
+    <input matInput placeholder="FirstName" formControlName="firstName">
+  </mat-form-field>
+    </div>
+    <div class="col">
+      <mat-form-field appearance="outline">
+        <mat-label>LastName</mat-label>
+        <input matInput placeholder="LastName" formControlName="secondName">
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col">
+     <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" placeholder="Email" formControlName="email">
+      </mat-form-field>
+    </div> 
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Date of Birth</mat-label>
+            <input matInput [matDatepicker]="picker" formControlName="dob">
+            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+          </mat-form-field>
+        </div> 
+      </div>
+
+      <div class="row">
+        <mat-radio-group aria-label="Select an option" formControlName="gender">
+          <Label>Gender:</Label>
+          <mat-radio-button value="Male">Male</mat-radio-button>
+          <mat-radio-button value="Female">Female</mat-radio-button>
+           <mat-radio-button value="Others">Others</mat-radio-button>
+           <!--
+             <mat-radio-button *ngFor="let val of GenderArray" [value]="val">{{val}}</mat-radio-button>
+           -->
+        </mat-radio-group>
+      </div>
+
+       <div class="row">
+        <div class="col">
+          <mat-form-field appearance="outline">
+            <mat-label>Education</mat-label>
+            <mat-select formControlName="education"> 
+              <mat-option *ngFor="let type of education" [value]="type">
+                {{type}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+            <div class="col">
+              <mat-form-field appearance="outline">
+                <mat-label>Company</mat-label>
+                <input matInput placeholder="Company" formControlName="company">
+              </mat-form-field>
+            </div>
+          </div>
+  
+          <div class="row">
+            <div class="col">
+         <mat-form-field appearance="outline">
+            <mat-label>Experience</mat-label>
+            <input matInput type="number" placeholder="Experience" formControlName="experience">
+            <mat-hint>In Years</mat-hint>
+          </mat-form-field>
+            </div>
+            
+            <div class="col">
+              <mat-form-field appearance="outline" floatLabel="always">
+                <mat-label>Package</mat-label>
+                <input matInput type="number" class="example-right-align" formControlName="annualPackage">
+                <span matTextPrefix>Rs.&nbsp;</span>
+                <span matTextSuffix>&nbsp;LPA</span>
+              </mat-form-field>
+            </div>
+
+          </div>
+</div>
+
+<div mat-dialog-actions class="actions">
+  <button mat-raised-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" type="submit" [disabled]="empForm.invalid">{{empData ? 'Update' : 'Create'}}</button>
+</div>
+
+</form>

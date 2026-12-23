@@ -1,0 +1,50 @@
+<p>reactiveform works!</p>
+
+<form [formGroup]="myForm" (ngSubmit)="onFormSubmit()">
+  <div class="column">
+    <div>
+      <input type="text" placeholder="firstname" formControlName="firstname" />
+      <small
+        *ngIf="
+          myForm.get('firstname')?.invalid && myForm.get('firstname')?.touched
+        "
+      >
+        FIrst Name is a required field
+      </small>
+    </div>
+    <div>
+      <input type="text" placeholder="lastname" formControlName="lastname" />
+      <small
+        *ngIf="
+          myForm.get('lastname')?.invalid && myForm.get('lastname')?.touched
+        "
+      >
+        Last Name is a required field
+      </small>
+    </div>
+    <div>
+      <input type="text" placeholder="username" formControlName="username" />
+      <button type="button" (click)="getUsername()">Username</button>
+    </div>
+    <div>
+      <input type="email" placeholder="Email" formControlName="emaill" />
+      <small
+        *ngIf="myForm.get('emaill')?.touched && myForm.get('emaill')?.errors?.['required']"
+      >
+        Email is a required field
+      </small>
+      <small
+        *ngIf="myForm.get('emaill')?.touched && myForm.get('emaill')?.errors?.['email']"
+      >
+        Email is incorrect format
+      </small>
+    </div>
+    <div>
+      <input type="text" placeholder="City" formControlName="city" />
+    </div>
+    <div>
+      <input type="text" placeholder="Country" formControlName="country" />
+    </div>
+  </div>
+  <input type="submit" value="Submit" />
+</form>

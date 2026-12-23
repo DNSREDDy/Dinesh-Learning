@@ -1,0 +1,17 @@
+<div class="container-fluid">
+    <h2>Product details</h2>
+    <table [border] = "TableBorder" [width] = "TableWidth" [attr.height] = "TableHeight">
+        <tr>
+            <td>Name</td>
+            <td>{{Product.Name}}</td>
+        </tr>
+    </table>
+    <dl>
+        <dt>Name</dt>
+        <dd>{{Product.Name}}</dd>
+        <dt>Price</dt>
+        <dd [innerHTML] = "Product.Price"></dd>
+        <dd><input type="text" [value] = Product.Price></dd>
+        <dt>Stock Status</dt>
+        <dd>{{(Product.Stock == true) ? "Available" : "Not Available"}}</dd>
+    </dl>

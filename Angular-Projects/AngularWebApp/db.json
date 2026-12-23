@@ -1,0 +1,158 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "json-server",
+      "author": "typicode"
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "body": "some comment",
+      "postId": 1
+    }
+  ],
+  "profile": {
+    "name": "typicode"
+  },
+  "employees": [
+    {
+      "firstName": "Dinesh",
+      "secondName": "Reddy",
+      "email": "dinesh@gmail.com",
+      "dob": "2023-07-06T18:30:00.000Z",
+      "gender": "Male",
+      "education": "Graduation",
+      "company": "TCs",
+      "experience": 2,
+      "annualPackage": 12,
+      "id": 1
+    },
+    {
+      "firstName": "Mukesh",
+      "secondName": "Mhantha",
+      "email": "mukesh@gmail.com",
+      "dob": "2023-07-06T18:30:00.000Z",
+      "gender": "Male",
+      "education": "Graduation",
+      "company": "TCS",
+      "experience": 4,
+      "annualPackage": 12,
+      "id": 2
+    },
+    {
+      "firstName": "Shina",
+      "secondName": "naga",
+      "email": "shiva@gmail.com",
+      "dob": "2023-07-06T18:30:00.000Z",
+      "gender": "Male",
+      "education": "Graduation",
+      "company": "Infosys",
+      "experience": 2,
+      "annualPackage": 20,
+      "id": 3
+    },
+    {
+      "firstName": "Shina",
+      "secondName": "naga",
+      "email": "shiva@gmail.com",
+      "dob": "2023-07-06T18:30:00.000Z",
+      "gender": "Male",
+      "education": "Graduation",
+      "company": "Infosys",
+      "experience": 2,
+      "annualPackage": 20,
+      "id": 4
+    },
+    {
+      "id": 5,
+      "firstName": "Rama",
+      "secondName": "Rao",
+      "email": "rao@gmail.com",
+      "dob": "2023-07-16T18:30:00.000Z",
+      "gender": "Male",
+      "education": "Graduation",
+      "company": "WS",
+      "experience": 2,
+      "annualPackage": 12
+    }
+  ],
+  "gymEnquiry": [
+    {
+      "id": 3,
+      "firstName": "Mukesh",
+      "lastName": "Mhantha",
+      "email": "mukesh@gmail.com",
+      "mobile": 8106213551,
+      "weight": 65,
+      "height": 1.7,
+      "bmi": 22.49134948096886,
+      "bmiResult": "Normal",
+      "gender": "Male",
+      "trainerReq": "yes",
+      "packages": "Monthly",
+      "enquiryDate": "2023-07-12T18:30:00.000Z"
+    },
+    {
+      "id": 4,
+      "firstName": "Sai",
+      "lastName": "kumar",
+      "email": "sai@gmail.com",
+      "mobile": 8102133218,
+      "weight": 65,
+      "height": 1.7,
+      "bmi": 22.49134948096886,
+      "bmiResult": "Normal",
+      "gender": "Male",
+      "trainerReq": "yes",
+      "packages": "Quartely",
+      "enquiryDate": "2023-07-12T18:30:00.000Z"
+    },
+    {
+      "id": 5,
+      "firstName": "Rama",
+      "lastName": "Rao",
+      "email": "ram@gmail.com",
+      "mobile": 9898898998,
+      "weight": 75,
+      "height": 1.8,
+      "bmi": 23.148148148148145,
+      "bmiResult": "Normal",
+      "gender": "Male",
+      "trainerReq": "yes",
+      "packages": "Half-Yearly",
+      "enquiryDate": "2023-07-13T18:30:00.000Z"
+    },
+    {
+      "id": 6,
+      "firstName": "Mahesh ",
+      "lastName": "Babu",
+      "email": "babu@gmail.com",
+      "mobile": 9881239898,
+      "weight": 75,
+      "height": 1.85,
+      "bmi": 21.913805697589478,
+      "bmiResult": "Normal",
+      "gender": "Male",
+      "trainerReq": "yes",
+      "packages": "Monthly",
+      "enquiryDate": "2023-07-13T18:30:00.000Z"
+    },
+    {
+      "id": 7,
+      "firstName": "Ravi",
+      "lastName": "Teja",
+      "email": "ravi@gmail.com",
+      "mobile": 9889988998,
+      "weight": 65,
+      "height": 1.7,
+      "bmi": 22.49134948096886,
+      "bmiResult": "Normal",
+      "gender": "Male",
+      "trainerReq": "yes",
+      "packages": "Quartely",
+      "enquiryDate": "2023-07-13T18:30:00.000Z"
+    }
+  ]
+}

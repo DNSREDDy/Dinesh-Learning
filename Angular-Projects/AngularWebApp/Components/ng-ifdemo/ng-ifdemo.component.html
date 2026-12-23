@@ -1,0 +1,29 @@
+<div class="container-fluid">
+    <h3>Product details</h3>
+    <dl>
+        <dt>Name</dt>
+        <dd>{{Product.Name}}</dd>
+        <dt>Price</dt>
+        <dd>{{Product.Price}}</dd>
+      
+       <dt><div  class="form-switch"><input type="checkbox" class="form-check-input" name="toggle" ngModel #toggle = "ngModel"> </div></dt>    
+      <dd>
+        <div *ngIf = "toggle.value ; then preview else description"></div>
+        <ng-template #preview>
+            <h3>Preview</h3>
+        <img [src] = "Product.Photo" height="200" width="200">
+    </ng-template>
+    <ng-template #description>
+        <h3>Product description</h3>
+        <p>Some thing about the Product</p>
+    </ng-template>
+    </dd>
+    </dl>
+</div>
+
+<!-- <div class="container-fluid">
+    <h3>Condition block</h3>
+    <div *ngIf="true; then trueBlockId else elseBlockId"></div>
+    <ng-template #trueBlockId>True block</ng-template>
+    <ng-template #elseBlockId>False block</ng-template>
+</div> -->

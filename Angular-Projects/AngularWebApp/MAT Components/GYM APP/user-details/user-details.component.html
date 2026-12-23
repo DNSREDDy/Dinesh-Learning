@@ -1,0 +1,55 @@
+<mat-card *ngIf="users" class="example-card">
+    <mat-card-header>
+      <div mat-card-avatar class="example-header-image"></div>
+      <mat-card-title>{{users.firstName}} {{users.lastName}}</mat-card-title>
+      <mat-card-subtitle>{{users.email}}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-actions>
+      <mat-list>
+        <mat-list-item>
+          <div matLine>
+            Mobile Number :
+            <button mat-button>{{users.mobile}}</button>
+          </div>
+        </mat-list-item>
+        <mat-list-item>
+          <div matLine>
+            Gender :
+            <button mat-button>{{users.gender}}</button>
+          </div>
+        </mat-list-item>
+        <mat-list-item>
+          <div matLine>
+          Package :
+            <button mat-button>{{users.packages}}</button>
+          </div>
+        </mat-list-item>
+        <mat-list-item>
+          <div matLine>
+          Weight:
+            <button mat-button>{{users.weight}}</button>
+          </div>
+        </mat-list-item>
+        <mat-list-item>
+          <div matLine>
+            Height:
+            <button mat-button>{{users.height}}</button>
+          </div>
+        </mat-list-item>
+        <mat-list-item>
+          <div matLine>
+            BMI Result:
+            <button mat-button>{{users.bmiResult}}</button>
+          </div>
+        </mat-list-item>
+        <mat-list-item>
+          <div matLine>
+            Trainee Required:
+            <button mat-button>{{users.trainerReq}}</button>
+          </div>
+        </mat-list-item>
+       </mat-list>
+    </mat-card-actions>
+  </mat-card>
+  

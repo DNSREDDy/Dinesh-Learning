@@ -1,0 +1,168 @@
+<!--                           (1). STRING INTERPOLATION -- {{}}
+     can be possible only in variables ,functions , objects ,expressions , concatenation.
+    In Interpolation, Data is bind to the property in string format.
+    (new keyword , typeof , assingnment operations never used in string interpolation)
+-->
+
+<!-- Display the current live date and time using string interpolation -->
+<h3>{{ getLiveDate() }}</h3>
+
+<!--==================================================================================================
+                                (2). PROPERTY BINDING--[] to bind the data to the properties of html elements
+
+    Property Binding is used when properties are not accepting the data in the string format.
+    hidden, disables accepts only boolean type, not string. So, Interpolation is not used for that attributes.
+    The properties which accepts string, can use both Interpolation , Property binding 
+-->
+
+<h3 style="text-align: center">PROPERTY BINDING</h3>
+<div>
+  <input type="text" />
+</div>
+<div>
+  Mobile <input type="text" [hidden]="hideMobile" />
+  <img src="{{ path }}" alt="gymlogo" />
+  <img [src]="path" alt="gymlogo" />
+  {{ hideMobile }}
+  {{ disableButton }}
+</div>
+<!--
+        hidden = {{hideMobile}} means we are giving true in string format to the hidden property
+        hidden = "true" => InValid. hidden accepts only boolean type.
+        So, can give [hidden] = hideMobile && [hidden] = false.
+        By default, hidden , disabled takes true.
+    -->
+<div>
+  <button type="submit" [disabled]="disableButton">submit</button>
+</div>
+
+<!--==================================================================================================
+                        (3).CLASS BINDING is used to give css classes based on condition
+ you can specify multiple classes    -->
+
+<h3 style="text-align: center">CLASS BINDING</h3>
+<h3 class="active cond1">CLASS BINDING</h3>
+<h3 [class.active]="isActive">
+  <!-- It checks if 'isActive' property is true or false. 
+       If true, 'active' class is applied. If false, 'active' class is not applied 
+   -->
+  Single Class Binding with 1-condition => [class.active] = isActive.
+</h3>
+<!-- Applying multiple classes using array -->
+<h3 [class]="['active', 'cond1']">
+  <!-- This h3 element will have both 'active' and 'cond1' classes applied unconditionally -->
+  Multiple class binding with array without condition => [class] = "['active',
+  'cond1']"
+</h3>
+
+<h2 [class]="isActive ? 'active' : 'inActive'">
+  <!-- Class Binding using ternary operator -->
+  <!-- [class] directive dynamically assigns a class based on the 'isActive' property -->
+  <!-- If 'isActive' is true, 'active' class is applied, otherwise 'inActive' class is applied -->
+  Class Binding using ternary operator => [class] = "isActive ? 'active' :
+  'inActive'"
+</h2>
+
+<h3 [class]="{ active: false, inActive: !isActive, cond1: true }">
+  <!-- You can pass multiple classes with object. 
+       keys->classes , values can pass directly or from properties -->
+  directly or from properties => [class] = "active:false , inActive: isActive ,
+  cond1:true"
+</h3>
+<h3 [class]="{ active: false, inActive: !isActive, cond1: true }">
+  <!-- You can pass multiple classes with object. 
+       keys->classes , values can pass directly or from properties -->
+  directly or from properties => [ngClass] = "active:false , inActive: isActive
+  , cond1:true"
+</h3>
+<!--==================================================================================================
+                         (4).STYLE BINDING  used to apply inline css DYNAMICALLY          -->
+<h3 style="text-align: center">STYLE BINDING</h3>
+<h5 [style.color]="fontColor">
+  <!-- style binding with 1 - property => [style.color] = fontColor -->
+  <!-- This will change the color of the text in the h5 element to the value of the fontColor property -->
+</h5>
+<h5 [style]="{ color: fontColor, background: 'grey' }">
+  style binding with more than 1 => [style] = color:fontColor ,
+  background:'grey'
+</h5>
+<h5 [style]="myColors">style binding by object => [style] = "myColors"</h5>
+<h5 [ngStyle]="{ color: fontColor ? fontColor : 'red' }">
+  ngStyle Attribute binding
+</h5>
+<h5 [style]="{ color: fontColor ? fontColor : 'red' }">
+  ngStyle Attribute binding
+</h5>
+<!--==================================================================================================
+                         (5).EVENT BINDING - () - used to bind data from HTML to Typescript file -->
+<h3 style="text-align: center">EVENT BINDING</h3>
+<button (click)="increment()">Increment</button>
+<button (click)="decrement()">Decrement</button>
+<h5>{{ counter }}</h5>
+
+<input type="text" (input)="changedName($event)" />
+<h5>UserName = {{ userName }}</h5>
+
+<!--==================================================================================================
+         (5).Template reference variable is used to access the properties of HTML element 
+        prop = stores all declared properties of HTML element
+        uName = stores the input value entered in the text box-->
+<h3 style="text-align: center">Tempalte reference variable</h3>
+<input type="text" placeholder="Enter text" #prop name="uName" value="Dinesh" />
+<button type="submit" (click)="updateData(prop)">submit</button>
+<h3>{{ uName }}</h3>
+<div>
+  {{ prop.placeholder }} : {{ prop.type }} | {{ prop.name }} | {{ prop.value }}
+</div>
+
+<input
+  type="text"
+  placeholder="Enter text"
+  ngModel
+  #props="ngModel"
+  name="uName"
+/>
+<h3>{{ props.value }}</h3>
+<!--==================================================================================================
+                         (6).TWO WAY BINDING  used to bind data Typescript -><- HTML-->
+<div class="container">
+  <h3 style="text-align: center">Two way binding</h3>
+  <div class="row">
+    <div class="col-6">
+      <h5>With MVC</h5>
+      <!-- Two way binding with MVC -->
+      <!--
+        [(ngModel)] is used to bind data between Typescript and HTML.
+        When user changes the value in the text box, the same value is updated in the Typescript file.
+        When the value is changed in the Typescript file, the same value is updated in the text box.
+      -->
+      <input type="text" [(ngModel)]="mvcName" />
+
+      <button (click)="updateCity()">update city</button>
+      <h5>City Name = {{ mvcName }}</h5>
+    </div>
+    <div class="col-6">
+      <h5>With MVVM</h5>
+      <input type="text" l ngModel #mvvmName="ngModel" />
+      <!--  
+        In MVVM, we are not using [(ngModel)] , instead using ngModel directive
+        to bind the data between Typescript and HTML.
+        To access the value of the input box, we use #mvvmName="ngModel" and 
+        access the value using mvvmName.value
+      -->
+      <h5>City Name :{{ mvvmName.value }}</h5>
+    </div>
+
+    <div>
+      <h3>
+        Two way Data Binding ia a combination of Property Binding and Event
+        Binding
+      </h3>
+      <input [value]="userName" (input)="ChengeUserName($event)" />
+      <p>{{ userName }}</p>
+    </div>
+
+    <h3>2 Way Data Binding using @Hostbinding & @Histlistener</h3>
+    <div><input type="text" appAppHover /> <br /><br /></div>
+  </div>
+</div>

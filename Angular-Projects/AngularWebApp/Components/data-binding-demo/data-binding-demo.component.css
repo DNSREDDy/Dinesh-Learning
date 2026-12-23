@@ -1,0 +1,11 @@
+.active{
+    background-color: green;
+     color: white;
+}
+.inActive{
+    background-color: red;
+    color: white;
+}
+.cond1{
+    border: 5px grey solid;
+}

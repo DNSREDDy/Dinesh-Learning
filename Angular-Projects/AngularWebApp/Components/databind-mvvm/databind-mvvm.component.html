@@ -1,0 +1,43 @@
+<div class="container-fluid">
+    <div class="row mt-3">
+        <div class="col-3">
+            <h3>Register Product</h3>
+            <dl>
+                <dt>Name</dt>
+               <!--  Element value is not submitted by form if it is not having name -->
+                <dd><input type="text" name="Name" ngModel #Name="ngModel" class="form-control"></dd>
+
+                <dt>Shipped to</dt> 
+                <dd>
+                    <select class="form-select" ngModel #City="ngModel" name="City">
+                        <option>Hyderabad</option>
+                        <option>Banglore</option>
+                    </select>
+                </dd>
+                <dt>Price</dt>
+                <dd><input type="text" name="Price" ngModel #Price="ngModel" class="form-control"></dd>
+
+                <dt> Stock</dt>
+                <dd class="form-switch"><input type="checkbox" ngModel #Stock="ngModel" name="Stock" class="form-check-input">
+                </dd>
+            </dl>
+        </div>
+        <div class="col-8">
+            <h3>Product details</h3>
+            <dt>Name</dt>
+            <dd>{{Name.value}}</dd>
+
+            <dt>Shipped To</dt>
+            <dd>{{City.value}}</dd>
+
+            <dt>Price</dt>
+            <dd>{{Price.value}}</dd>
+
+            <dt>Stock</dt>
+            <dd>{{(Stock.value==true) ? "Availability" : "Out of Stock"}}</dd>
+        </div>
+    </div>
+</div>
+
+
+

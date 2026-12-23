@@ -1,0 +1,39 @@
+<div class="container-fluid">
+    <div class="row mt-3">
+        <div class="col-3">
+            <h3>Register Product</h3>
+            <dl>
+                <dt>Name</dt>
+                <dd><input type="text" [(ngModel)]="product.name" class="form-control"></dd>  
+
+                <dt>Shipped to</dt>
+                <dd>
+                    <select class="form-select" [(ngModel)]="product.city">
+                        <option>Hyderabad</option>
+                        <option>Banglore</option>
+                    </select>
+                </dd>             
+                <dt>Price</dt>
+                <dd><input type="text" [(ngModel)]="product.price" class="form-control"  #prd></dd>
+                
+                 <dt> Stock</dt>
+                 <dd class="form-switch"><input type="checkbox" [(ngModel)]="product.stock" class="form-check-input"></dd>
+            </dl>
+            <button (click) = "onUpdatePriceStock(prd.value)" class="btn btn-primary w-100">Check Price and stock</button>
+        </div>
+        <div class="col-8">
+            <h3>Product details</h3>
+            <dt>Name</dt>
+            <dd>{{product.name}}</dd>
+            
+            <dt>Shipped To</dt>
+            <dd>{{product.city}}</dd>
+            
+            <dt>Price</dt>
+            <dd>{{newProduct.price}}</dd>
+            
+            <dt>Stock</dt>
+            <dd>{{(newProduct.stock==true) ? "Availability" : "Out of Stock"}}</dd>
+        </div>
+    </div>
+</div>

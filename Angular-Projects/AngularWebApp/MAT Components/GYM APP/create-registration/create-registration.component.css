@@ -1,0 +1,13 @@
+mat-form-field{
+    width: 100%;
+}
+.example-flex-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  
+.errorMessages{
+    color: red;
+    }
+ 

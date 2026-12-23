@@ -1,0 +1,164 @@
+<!-- <div class="text-center">
+    <img width="150px" height="70px" src="assets/GymLogo.jpg">
+</div> -->
+
+<form [formGroup]="registerForm" (ngSubmit)="onFormSubmit()">
+  
+  <!--
+  FormGroup gets the value of the inputs which are associated with formControlName and 
+  bind those to registerForm
+-->
+
+<div class="row">
+    <div class="col-md-6">
+        <mat-form-field appearance="outline">
+            <mat-label>First Name</mat-label>
+ <!--each input element is bound to the corresponding form control using the formControlName directive. -->           
+            <input matInput placeholder="First Name" formControlName="firstName">
+            <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+          </mat-form-field>
+          <div *ngIf="getError('firstName') && getTouched('firstName')">
+            <div *ngIf="getError('firstName')?.['required']" class="errorMessages">First Name is required.</div>
+          </div>
+        </div>              
+
+    <div class="col-md-6">
+        <mat-form-field appearance="outline">
+            <mat-label>Last Name</mat-label>
+            <input matInput placeholder="Last Name" formControlName="lastName">
+            <mat-icon matSuffix>sentiment_very_satisfied</mat-icon>
+          </mat-form-field>
+          <div *ngIf="getError('lastName') && getTouched('lastName')">
+            <div *ngIf="getError('lastName')?.['required']" class="errorMessages">Last Name is required.</div>
+          </div>
+       </div>
+       
+       <div class="col-md-6">
+        <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput placeholder="Email" formControlName="email">
+            <mat-icon matSuffix> mail_outline</mat-icon>
+          </mat-form-field>
+          <div *ngIf="getError('email') && getTouched('email')">
+            <div *ngIf="getError('email')?.['required']"  class="errorMessages">Email is required.</div>
+            <div *ngIf="getError('email')?.['email']"  class="errorMessages">Invalid email format.</div>
+            <div *ngIf="getError('email')?.['emailExists']" class="errorMessages">
+              Email is already exists 
+            </div>
+          </div>
+      </div>
+
+    <div class="col-md-6">
+          <mat-form-field appearance="outline">
+            <mat-label>Mobile</mat-label>
+            <input matInput placeholder="Mobile" type="number" formControlName="mobile">
+            <mat-icon matSuffix>phone_android</mat-icon>
+          </mat-form-field>
+        <div *ngIf="getError('mobile') && getTouched('mobile')">
+            <div *ngIf="getError('mobile')?.['required']"  class="errorMessages">Mobile number is required.</div>
+            <div *ngIf="getError('mobile')?.['pattern']"  class="errorMessages">Invalid mobile number format.</div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <mat-form-field appearance="outline">
+            <mat-label>Weight</mat-label>
+            <input matInput placeholder="Weight" type="number" formControlName="weight">
+            <span matTextSuffix>Kg's</span>
+          </mat-form-field>
+       </div>
+       <div class="col-md-6">
+        <mat-form-field appearance="outline">
+            <mat-label>Height</mat-label>
+            <!-- The input field is read only when readonly property is true -->
+            <input [readonly] = "!this.registerForm.value['weight']" type="number" matInput placeholder="Height" formControlName="height">
+            <span matTextSuffix>meters</span>
+          </mat-form-field>
+      </div>
+      <div class="col-md-6 mt-3">
+        <mat-form-field appearance="outline">
+            <mat-label>BMI</mat-label>
+  <!-- readonly attribute makes the input field to read only. Doesn't allow to write -->
+            <input readonly matInput placeholder="BMI" formControlName="bmi">
+          </mat-form-field>
+       </div>
+       <div class="col-md-6 mt-3">
+        <mat-form-field appearance="outline">
+            <mat-label>BMI Result</mat-label>
+            <input matInput readonly placeholder="BMI Result" formControlName="bmiResult">
+          </mat-form-field>
+      </div>
+      <div class="col-md-6 mt-3">
+        <label id="example-radio-group-label">Select your gender</label>
+        <mat-radio-group formControlName="gender">
+          <mat-radio-button *ngFor="let gender of gender" [value]="gender">
+            {{gender}}
+          </mat-radio-button>
+        </mat-radio-group>
+        <div *ngIf="getError('gender') && getTouched('gender')">
+          <div *ngIf="getError('gender')?.['required']"  class="errorMessages">gender is required.</div>
+        </div>
+        <div>Selected gender is: {{this.registerForm.get('gender')?.value}}</div>
+      </div>
+  
+    <div class="col-md-6 mt-3">
+        <label id="example-radio-group-label">Do you need Gym Trainer?</label>
+        <mat-radio-group formControlName="trainerReq">
+          <mat-radio-button *ngFor="let trainerOpt of ['yes' , 'No']" [value]="trainerOpt">
+            {{trainerOpt}} 
+          </mat-radio-button>
+        </mat-radio-group>
+       <div>Selected option is: {{this.registerForm.value['trainerReq']}}</div>
+       <div *ngIf="getError('trainerReq') && getTouched('trainerReq')">
+        <div *ngIf="getError('trainerReq')?.['required']"  class="errorMessages">Trainer Req field is required.</div>
+      </div>
+    </div>
+       
+  <div class="col-md-6 mt-4">
+    <mat-form-field appearance="outline">
+        <mat-label>Select package</mat-label>
+        <mat-select formControlName="packages">
+          <mat-option *ngFor="let package of packages" [value]="package">
+            {{package}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div *ngIf="getError('packages') && getTouched('packages')">
+        <div *ngIf="getError('packages')?.['required']" class="errorMessages">Package field is required.</div>
+      </div>
+  </div>
+  <div class="col-md-6 mt-4">
+    <mat-form-field appearance="outline">
+        <mat-label>Choose a date</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="enquiryDate">
+        <mat-hint>MM/DD/YYYY</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+      <div *ngIf="getError('enquiryDate') && getTouched('enquiryDate')">
+        <div *ngIf="getError('enquiryDate')?.['required']" class="errorMessages">Enquiry Date is required.</div>
+      </div>
+  </div>
+</div>
+
+<div mat-dialog-actions>
+    <button mat-raised-button color="primary" [disabled]="registerForm.invalid">{{isUpdate ? 'Update' : 'Create'}} </button>
+</div>
+</form>
+
+
+
+<!--  Key Points to note    
+(1). Each input element is bound to the corresponding form control using the formControlName directive.
+             formControlName="email"
+(2). readonly attribute makes the input field to read only. Doesn't allow to write
+           [readonly] = "!this.registerForm.value['weight']"
+(3) disabled is used to disable the click events.
+          [disabled]="registerForm.invalid"
+ (4) ngSubmit event is fires when Submit type button is clicked.(By default button type is submit).
+          (ngSubmit)="onFormSubmit()"
+ (5). the FormGroup class provides a way to group form controls and manage their values and validation.
+          [formGroup]="registerForm"
+-->
+
+

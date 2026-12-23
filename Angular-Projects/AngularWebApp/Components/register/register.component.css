@@ -1,0 +1,11 @@
+ .container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 500px;
+}
+.register{
+    border: 2px solid red;
+    padding: 20px;
+    border-radius: 20px;
+}
