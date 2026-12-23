@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "K6knesn0ZplZkq035ACHZqyn5xuowOisvPbbrRm83TY=",
+  "Source": "DotnetAuthApp",
+  "BasePath": "_content/DotnetAuthApp",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
