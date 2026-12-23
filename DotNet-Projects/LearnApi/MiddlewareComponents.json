@@ -1,0 +1,16 @@
+{
+  "Cors": {
+    "AllowSpecificOrigins": {
+      "Origins": [ "https://example.com" ],
+      "Methods": [ "GET", "POST", "PUT", "DELETE" ],
+      "Headers": [ "Content-Type", "Accept", "Accept-Language" ]
+    }
+  },
+  "MyRateLimitOptions": {
+    "MyRateLimit": {
+      "PermitLimit": 2,
+      "QueueLimit": 0,
+      "Windowtimer": 5
+    }
+  }
+}
