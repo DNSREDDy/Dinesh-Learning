@@ -1,0 +1,7 @@
+D:\A My Projects\My ASP .Net Core Projects\LearnApi\obj\Release\net8.0\LearnApi.csproj.AssemblyReference.cache
+D:\A My Projects\My ASP .Net Core Projects\LearnApi\obj\Release\net8.0\LearnApi.GeneratedMSBuildEditorConfig.editorconfig
+D:\A My Projects\My ASP .Net Core Projects\LearnApi\obj\Release\net8.0\LearnApi.AssemblyInfoInputs.cache
+D:\A My Projects\My ASP .Net Core Projects\LearnApi\obj\Release\net8.0\LearnApi.AssemblyInfo.cs
+D:\A My Projects\My ASP .Net Core Projects\LearnApi\obj\Release\net8.0\LearnApi.csproj.CoreCompileInputs.cache
+D:\A My Projects\My ASP .Net Core Projects\LearnApi\obj\Release\net8.0\LearnApi.MvcApplicationPartsAssemblyInfo.cs
+D:\A My Projects\My ASP .Net Core Projects\LearnApi\obj\Release\net8.0\LearnApi.MvcApplicationPartsAssemblyInfo.cache

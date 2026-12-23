@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>AMCharts 5 India Tooltip</title>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.1.min.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+    <script>
+
+        $(document).ready(function () {
+            am5.ready(function () {
+                var root = am5.Root.new("chartdiv");
+
+                root.setThemes([
+                    am5themes_Animated.new(root)
+                ]);
+
+                var chart = root.container.children.push(
+                    am5map.MapChart.new(root, {
+                        panX: "rotateX",
+                        panY: "translateY",
+                        projection: am5map.geoMercator()
+                    })
+                );
+
+                var polygonSeries = chart.series.push(
+                    am5map.MapPolygonSeries.new(root, {
+                        geoJSON: am5geodata_worldLow,
+                        exclude: ["AQ"]
+                    })
+                );
+
+                polygonSeries.mapPolygons.template.setAll({
+                    tooltipText: "{name}",
+                    interactive: true,
+                    fill: am5.color(0xdadada),
+                    stroke: am5.color(0xffffff),
+                    strokeWidth: 1
+                });
+
+                const countryFlags = {
+                    us: "https://flagcdn.com/w40/us.png",
+                    in: "https://flagcdn.com/w40/in.png",
+                    ru: "https://flagcdn.com/w40/ru.png",
+                    cn: "https://flagcdn.com/w40/cn.png",
+                    jp: "https://flagcdn.com/w40/jp.png",
+                    de: "https://flagcdn.com/w40/de.png",
+                    fr: "https://flagcdn.com/w40/fr.png",
+                    gb: "https://flagcdn.com/w40/gb.png",
+                    kr: "https://flagcdn.com/w40/kr.png",
+                    ua: "https://flagcdn.com/w40/ua.png"
+                };
+
+                const flagTooltip = document.getElementById("flagTooltip");
+
+                polygonSeries.mapPolygons.template.events.on("pointerover", function (ev) {
+                    const isoCode = ev.target.dataItem?.dataContext?.id?.toLowerCase();
+
+                    if (isoCode && countryFlags[isoCode]) {
+                        flagTooltip.src = countryFlags[isoCode];
+                        flagTooltip.style.display = "block";
+                    } else {
+                        flagTooltip.style.display = "none";
+                    }
+                });
+
+                polygonSeries.mapPolygons.template.events.on("pointermove", function (ev) {
+                    flagTooltip.style.left = (ev.originalEvent.pageX + 15) + "px";
+                    flagTooltip.style.top = (ev.originalEvent.pageY + 15) + "px";
+                });
+
+                polygonSeries.mapPolygons.template.events.on("pointerout", function () {
+                    flagTooltip.style.display = "none";
+                });
+
+                chart.appear(1000, 100);
+            });
+        });
+
+    </script>
+    <style>
+        #chartdiv {
+            width: 100%;
+            height: 600px;
+        }
+        #flagTooltip {
+            position: absolute;
+            width: 40px;
+            height: 30px;
+            display: none;
+            pointer-events: none;
+            z-index: 999;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <img id="flagTooltip" src="" alt="flag" style="display:none; position:absolute; width:40px; height:30px; border:1px solid #ccc; z-index:999; pointer-events: none;" />
+    <div id="chartdiv"></div>
+</body>
+</html>
+
+
+
+        <!--$(document).ready(function () {
+            am5.ready(function () {
+
+                var root = am5.Root.new("chartdiv");
+
+                root.setThemes([
+                    am5themes_Animated.new(root)
+                ]);
+
+                var chart = root.container.children.push(
+                    am5map.MapChart.new(root, {
+                        panX: "rotateX",
+                        panY: "translateY",
+                        projection: am5map.geoMercator()
+                    })
+                );
+
+                var zoomControl = chart.set("zoomControl", am5map.ZoomControl.new(root, {}));
+                zoomControl.homeButton.set("visible", true);
+
+                var polygonSeries = chart.series.push(
+                    am5map.MapPolygonSeries.new(root, {
+                        geoJSON: am5geodata_worldLow,
+                        exclude: ["AQ"]
+                    })
+                );
+
+                // Styling map polygons (countries)
+                polygonSeries.mapPolygons.template.setAll({
+                    tooltipText: "{name}",
+                    interactive: true,
+                    fill: am5.color(0xdadada),
+                    stroke: am5.color(0xffffff),
+                    strokeWidth: 1
+                });
+
+                // Log country names on hover (for debugging)
+                polygonSeries.mapPolygons.template.events.on("pointerover", function (ev) {
+                    console.log("Hovered over:", ev.target.dataItem.dataContext.name);
+                });
+
+                // Add an SVG image icon that appears on hover (initially hidden)
+                var hoverIcon = root.tooltipContainer.children.push(
+                    am5.Picture.new(root, {
+                        width: 40,
+                        height: 30,
+                        centerX: am5.p50,
+                        centerY: am5.p50,
+                        visible: false,
+                        src: "https://flagicons.lipis.dev/flags/4x3/in.svg"
+                    })
+                );
+
+                //series.events.on("pointerover", function (ev) {
+                //    let sprite = ev.target;
+                //    // Use sprite.tooltipDataItem or sprite.dataItem instead of event.point
+                //    if (sprite && sprite.dataItem) {
+                //        let dataContext = sprite.dataItem.dataContext;
+                //        console.log("Hovered:", dataContext);
+                //    }
+                //});
+
+                polygonSeries.mapPolygons.template.events.on("pointerover", function (ev) {
+                    let data = ev.target.dataItem?.dataContext;
+                    console.log("Hovered over:", data?.name);
+                });
+
+
+
+                //// Show image on hover
+                //polygonSeries.mapPolygons.template.events.on("pointerover", function (ev) {
+                //    var point = ev.event.point;
+
+                //    // Optional: Dynamically change icon based on country name
+                //    const country = ev.target.dataItem.dataContext.name;
+                //    console.log("Showing icon for:", country);
+
+                //    hoverIcon.setAll({
+                //        x: point.x,
+                //        y: point.y - 40, // Move above the mouse
+                //        visible: true
+                //    });
+                //});
+
+                // Hide icon on pointer out
+                polygonSeries.mapPolygons.template.events.on("pointerout", function () {
+                    hoverIcon.set("visible", false);
+                });
+
+                chart.appear(1000, 100);
+            });
+        });-->
