@@ -1,0 +1,32 @@
+<!--
+    PIPES : Pipes are used to transform data before displaying it in the browser.
+    Pipes takes the data as input and transform into some form.
+    ng g p Pipe_Name used to generate a pipe
+-->
+
+<h1 style="text-align: center">Angular pipes</h1>
+<h5>{{ userName }} with lowercase => {{ userName | lowercase }}</h5>
+<h5>{{ userName }} with Titlecase => {{ userName | titlecase }}</h5>
+<h5>{{ userName }} with UPPERCASE => {{ userName | uppercase }}</h5>
+<h5>{{ percentage }} => {{ percentage | percent }}</h5>
+<h5>{{ stdDetails }} => {{ stdDetails | json }}</h5>
+<h5>
+  {{ dob }} => {{ dob | date : "dd|MM|YYYY" }} (dob | date : 'DD|MM|YYYY')
+</h5>
+<h5>
+  {{ userName }} => {{ userName | slice : 0 : 4 }} (userName | slice : 0 : 4)
+</h5>
+<h5>{{ stdFee }} => {{ stdFee | currency }} (stdFee | currency)</h5>
+<h5>
+  {{ stdFee }} => {{ stdFee | currency : "INR" }} (stdFee | currency : 'INR')
+</h5>
+<h5>
+  {{ stdFee }} => {{ stdFee | currency : "INR" : "symbol" }} (stdFee | currency
+  : 'INR' : 'symbol')
+</h5>
+<h5>
+  {{ stdFee }} => {{ stdFee | currency : "INR" : "code" }} (stdFee | currency :
+  'INR' : 'code')
+</h5>
+
+<h5>{{ stdDetails | customPipeDemo : wish }}</h5>

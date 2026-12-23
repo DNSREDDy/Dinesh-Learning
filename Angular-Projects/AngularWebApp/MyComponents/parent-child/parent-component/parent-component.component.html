@@ -1,0 +1,59 @@
+<!--PARENT TO CHILD COMMUNICATION-->
+<!--Passing data from parent to child using property binding.
+  In parent component, we have a property called parentTitle and parentUno.
+  In child component, we have @Input() childTitle and @Input() userNo.
+  In parent HTML, we are using child component and passing the data from parent to child.
+  -->
+<h3>Parent to child using @Input Decorator</h3>
+<app-child-component [childTitle]="parentTitle" [userNo]="parentUno">
+</app-child-component>
+
+<!--CHILD TO PARENT COMMUNICATION
+ (2.1) USING @OUTPUT DECORATOR -->
+<h3>child to parent using @Output Decorator</h3>
+<h5>Parent component:{{ cData }}</h5>
+<!-- <app-child-component (customEvent) = "cData = $event"></app-child-component> -->
+<!--Passing data from child to parent using @Output decorator.
+  In child component, we have a event emitter called customEvent.
+  In parent component, we are using child component and subscribing to the event.
+  When the event is emitted, the parent component will get the data from child component.
+  -->
+<app-child-component (customEvent)="updatecData($event)"></app-child-component>
+
+<!--(2.2) USING TEMPLATE REFERNCE VARIABLE-->
+<!--CHILD TO PARENT COMMUNICATION
+
+ Template reference variable is used to get the reference of the child component.
+  In the above example, #TRFData is a template reference variable.
+  Then, we can access the child component properties and methods.
+  -->
+<h3>child to parent using @Template Reference Variable</h3>
+<app-child-component #TRFData></app-child-component>
+<!--Accessing the child component property-->
+{{ TRFData.dataTRF }}
+<!--Accessing the child component method-->
+<div>{{ TRFData.TRFFunction() }}</div>
+
+<!--(2.3).Using @viewchild decorative, can access child component in parent component-->
+<!-- <input type="text" [(ngModel)] = PVCData><br> -->
+<!--Passing data from parent to child using @ViewChild decorator.
+      In parent component, we have a property called PVCData.
+      In child component, we have a property called dataTRF.
+      In parent component, we are using child component and passing the data from parent to child.
+      -->
+<h3>child to parent using @ViewChild Decorator</h3>
+<button type="text" (click)="test()">click</button>
+
+{{ PVCData }}
+
+
+
+
+
+
+
+
+
+
+
+

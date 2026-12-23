@@ -1,0 +1,345 @@
+<div class="container mob-table" *ngIf = "allStudents; else err">
+<div class="headers">
+    <h2 class="table-title">Manage students</h2>
+    <button class="btn btn-primary add" (click)="openForm()">Add mobile</button>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <td>Student ID</td>
+            <td>Name</td>
+            <td>Course</td>
+            <td>City</td>
+            <td>Update</td>
+            <td>Delete</td>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <!--
+            Here, allstudents is returns observable.To use observable data, will use async pipe.
+            Here, we have not subscribe the getAllStudents(), So, We have to use async pipe.
+            If we subscribe, then no need to use async.
+        -->
+        
+        <tr *ngFor="let student of allStudents | async">
+          <!-- <td>{{student | json}}</td> -->
+            <td>{{student.StudentId}}</td>
+            <td>{{student.StudentName}}</td>
+            <td>{{student.StudentCourse}}</td>
+            <td>{{student.StudentCity}}</td>
+            <td> <button class="btn btn-primary"(click) = "openForm(student)">Edit</button></td>
+            <td> <button class="btn btn-danger" (click)="deleteProduct(student.StudentId)">Delete</button></td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<!--If mobiles are not available, shows this message-->
+
+<ng-template #err class="text-danger">
+No products are available
+</ng-template>
+
+<!--(1). ngForm directive get the values of input controls which are having ngModel directive,
+         name attribute and assign to template directive "myForm" 
+-->
+
+<form ngForm #stdDeatils="ngForm" (ngSubmit)="SaveStudent()">
+    <div *ngIf="showForm" class="form-wrapper" >
+        <div class="mobileForm">
+            <h2 class="text-center">{{formHeader}}</h2>            
+                <!--
+                    (1).name attribute is mandatory for the fields which are having ngModel Directives.
+                         It differentiates the other formcontrols which are having ngModel.
+                    (2).ngModel stores the field properties and assignes to the REFERENCE VARIABLE.
+                    (3).With the Ref variable, We can access its value and validations.
+                    (4).ngModelGroup Directive is used to validate all the fields. It is true 
+                        When all fields validations are true.
+                        <form> <div ngModelGroup #group="ngModelGroup"><input><input> </div></form>
+                -->
+
+        <div class="group">
+            <label for="">Name</label>
+            <input type="text" name="Name" [(ngModel)] = "Student1.StudentName" 
+            required minlength="6" #sName="ngModel"  class="form-control">
+        </div>
+
+
+        <!--
+            (1). errors is the instance of the form-control.It stores the validations that we given.
+            (2).Here, errors object has the properties - required, minlength. When User fail to meet these,
+               these are true.
+            (3) Eg: When errors is not null, it check required, minlength are true or not.
+             if true, It shows the error message.
+        -->
+
+
+        <ng-container *ngIf="sName.touched">
+            <p class="error-msg" *ngIf="sName.errors?.['required']">Student name is required</p>
+            <p *ngIf="sName.errors?.['minlength']">Student Name is contains minimum of 6 Characters</p>
+         </ng-container>
+
+         <div *ngIf="stdDeatils.controls['Name']?.['touched']" class="errorMessages">
+            <p *ngIf="stdDeatils.controls['Name']?.['errors']?.['required']">Required field</p>
+            <p *ngIf="stdDeatils.controls['Name']?.['errors']?.['minlength']">Invalid</p>
+         </div>
+         
+            <div class="group">
+                <label for="">Course</label>
+                <input type="text" name="Course" [(ngModel)] = "Student1.StudentCourse" required
+                #sCourse="ngModel"
+                 class="form-control">
+            </div>
+            
+            <ng-container>
+                <p class="error-msg" *ngIf="sCourse.touched && sCourse.errors?.['required']">Student Course is required</p>
+             </ng-container>
+             <div *ngIf="stdDeatils.controls['Course']?.['touched']" class="errorMessages">
+                <p *ngIf="stdDeatils.controls['Course']?.['errors']?.['required']">Required field</p>
+             </div>
+             
+            <div class="group">
+                <label for="">City</label>
+                <input type="text" name="City" [(ngModel)] = "Student1.StudentCity" required 
+                #City="ngModel"
+                class="form-control">
+            </div>        
+            <ng-container>
+                <p class="error-msg" *ngIf="City.touched && City.errors?.['required']">Student Course is required</p>
+             </ng-container>
+             <div *ngIf="stdDeatils.controls['City']?.['touched']" class="errorMessages">
+                <p *ngIf="stdDeatils.controls['City']?.['errors']?.['required']">Required field</p>
+             </div>
+        
+        <div class="action">
+           <button type="submit" class="btn btn-primary" [disabled]="stdDeatils.invalid">Save</button>
+           <button class="btn btn-danger" (click)="closeForm()">Cancel</button>
+       </div>
+</div>
+</div>
+</form>
+
+<div *ngIf="message">
+<div class="alert alert-success">
+    <strong>Success !</strong> {{message}}
+    <!-- <button type="button" class="close" data-dismiss="alert" arial-label="close">
+        <span>&times;</span>     (click)="ErrorInfo(sName,sCourse,City)"
+    </button> -->
+</div>
+</div>
+
+
+
+<!--
+    To set form field values, will use setValue/patchValue (OR) Two way data binding
+    (1.1)SETVALUE:
+        To use set value, have to specify all fields
+
+    <form ngForm #form=ngForm (ngSubmit)="SetFields(form)"> <input> <input></form>
+    <form><div ngModelGroup #grp=ngModelGroup><button></div></form>
+    SetFields(form){
+        form.setValue({
+            'sName':"Dinesh",
+             'sCourse':"Angular",
+             'City':"Kurnool"
+        })    
+
+    (1.2)PatchValue: With patchValue, can specify single field or all fields
+ 
+    form.control.patchValue({
+        'sName':"Dinesh"
+    })
+
+    (1.3)FormControl: With instance of ngModel directive, can set its value
+    sName.control.setValue("Dinesh");
+    sName.control.setvalue("Dinesh");
+-->
+
+<!--
+(1). HOW TO GIVE FORM VALIDATIONS USING FORM GROUP INSTANCE
+(1.1) Form group instance <form ngForm #stdDeatails="ngForm"></form> 
+ <input type="text" name="Name" [(ngModel)] = "Student1.StudentName"  required minlength="6"
+         email #sName="ngModel"  class="form-control">
+
+//Using Form Control Instance: 
+         <ng-container *ngIf="sName.touched">
+            <p class="error-msg" *ngIf="sName.errors?.['required']">Student name is required</p>
+            <p *ngIf="sName.errors?.['minlength']">Student Name is contains minimum of 8 Characters</p>
+         </ng-container>
+
+//Using Form Group instance:
+        Here, form group instance stdDeatails,
+         has the properties of controls which has fields name attribute.
+         each name attribute has validation properties, errors(has validations that given for the input field),
+         valid, invalid properties..etc.
+         valid is true when all the validations are satisfied.
+         invalid is true when all the validations are not satisfied.
+
+         <div *ngIf="stdDeatils.controls['Name']?.['touched'] && stdDeatils.controls['Name']?.['errors']" class="errorMessages">
+            <p *ngIf="stdDeatils.controls['Name']?.['errors']?.['required']">Required field</p>
+            <p *ngIf="stdDeatils.controls['Name']?.['errors']?.['minlength']">Invalid</p>
+         </div>
+
+-->
+
+<!--
+
+<label for="">Name</label>
+<input type="text" name="Name" [(ngModel)] = "Student1.StudentName" required
+ #uName="ngModel" [class.is-invalid] = "uName.touched && uName.invalid" 
+ class="form-control">
+</div>
+<small class="text-danger" [class.d-none] = "!(uName.touched && uName.invalid)">
+Username is required field
+</small> -->
+
+
+
+<!--
+<div class="bg-white section-padding-bottom-40 section-padding-40">
+    <div class="find-investment">
+        <div class="container">
+            <div class="cap-list-desc">
+                <h4>We are currently working on enhancements to the preferences center and will be back shortly. Meanwhile please send an email to &ldquo;<a name="Know more" href="mailto:Institutional.asia@eastspring.com?subject=Enquiry" onclick="javascript:GTMTagCustomClick('capabilities-equity', 'https://www.eastspring.com/capabilities/equity', 'sales-contact us');">xxx @eastspring.com</a>&rdquo; to change your preferences or unsubscribe from communication.</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="bg-white section-padding-bottom-40 section-padding-40">
+    <div class="find-investment">
+        <div class="container">
+            <div>
+                <p><strong>We are currently working on enhancements to the preferences center and will be back shortly. Meanwhile please send an email to &ldquo;<a name="Know more" href="mailto:Institutional.asia@eastspring.com?subject=Enquiry" onclick="javascript:GTMTagCustomClick('capabilities-equity', 'https://www.eastspring.com/capabilities/equity', 'sales-contact us');">xxx @eastspring.com</a>&rdquo; to change your preferences or unsubscribe from communication.</strong></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+function setCookie(name, value, days) {
+    const date = new Date();
+    date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + date.toUTCString();
+    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+}
+
+function getCookie(name) {
+    const nameEQ = name + "=";
+    const ca = document.cookie.split(';');
+    for(let i = 0; i < ca.length; i++) {
+        let c = ca[i];
+        while (c.charAt(0) === ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length, c.length);
+    }
+    return null;
+}
+
+function checkVisits() {
+    let visits = getCookie("visits");
+    if (!visits) {
+        visits = 0;
+    }
+    visits = parseInt(visits) + 1;
+    setCookie("visits", visits, 365); // Store visit count for 1 year
+
+    return visits;
+}
+
+document.addEventListener('DOMContentLoaded', (event) => {
+    let visits = checkVisits();
+
+    if (!localStorage.getItem('modalShown') && visits <= 5) {
+        // Set a timer for 8 seconds
+        const timer = setTimeout(() => {
+            // Show the modal after 8 seconds
+            const modal = document.getElementById('myModal');
+            modal.style.display = 'block';
+            // Mark the modal as shown
+            localStorage.setItem('modalShown', 'true');
+        }, 8000);
+    }
+
+    const modal = document.getElementById('myModal');
+    const span = document.getElementsByClassName('close')[0];
+
+    span.onclick = function() {
+        modal.style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', (event) => {
+    // Check if the modal has been shown before
+    if (!localStorage.getItem('modalShown')) {
+        // Set a timer for 8 seconds
+        const timer = setTimeout(() => {
+            // Show the modal after 8 seconds
+            const modal = document.getElementById('myModal');
+            modal.style.display = 'block';
+            // Mark the modal as shown
+            localStorage.setItem('modalShown', 'true');
+        }, 8000);
+    }
+
+    // Get the modal element
+    const modal = document.getElementById('myModal');
+    // Get the <span> element that closes the modal
+    const span = document.getElementsByClassName('close')[0];
+
+    // When the user clicks on <span> (x), close the modal
+    span.onclick = function() {
+        modal.style.display = 'none';
+    }
+
+    // When the user clicks anywhere outside of the modal, close it
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+});
+-->
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,7 @@
+<p>paraent-com works!</p>
+<input [(ngModel)]="wish">
+<app-child-com [cData]="wish"></app-child-com>
+<br>
+<input [(ngModel)]="mobile">
+<button (click)="addMobile()">Add</button>
+<app-child-com [cMobiles]="pMobiles"></app-child-com>

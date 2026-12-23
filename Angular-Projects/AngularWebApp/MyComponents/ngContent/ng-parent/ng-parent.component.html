@@ -1,0 +1,52 @@
+<p>ng-parent works!</p>
+<!--(1.1) The data between child component tags is appears 
+when <ng-content></ng-Content> directive used in child component.html.
+If you use multiple <ng-content> directives, it displays only once where last directive is used
+-->
+
+<app-ng-child>
+  <ul>
+    <li>list1</li>
+    <li>list2</li>
+    <li>list3</li>
+  </ul>
+</app-ng-child>
+<!--
+    (1.2) 
+-->
+<app-ng-child>
+  <div class="eData">{{ employee }}</div>
+  <div id="sData">{{ student }}</div>
+  <div>End</div>
+</app-ng-child>
+
+
+
+<h3>Employee & Student Details using ng-content</h3>
+<app-ng-child>
+  <div class="eList">{{ employeeData }}</div>
+
+  <div class="sList">{{ studentData }}</div>
+</app-ng-child>
+
+<h3>Employee & Student Details using @input Decorator</h3>
+<div class="row">
+  <div class="col-6">
+    <app-ng-child [list]="employeeData"></app-ng-child>
+  </div>
+  <div class="col-6">
+    <app-ng-child [list]="studentData"></app-ng-child>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+

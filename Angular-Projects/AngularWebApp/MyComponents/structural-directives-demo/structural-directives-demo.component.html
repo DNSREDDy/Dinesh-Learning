@@ -1,0 +1,137 @@
+<!--                        DIRECTIVES
+    Directives are instructions to the DOM elements which tell DOM Elements to change the structure, styles and behaviour of DOM elements
+(1).Structural Directives => used to change the structure of  the DOM elements(nfIF , ngFor , ngSwitch)
+(2). Attribute Directives => used to change the style or behaviour of an HTML Element (ngClass , ngStyle )
+(3). Component Directives => Using one component selector in HTML element. <div componentSelector></div>
+-->
+
+<!-- (1.1).ngIF => to add / remove DOM elements based on condition.
+            condition is true when property has 1 , "SomeString". To pass string directly "'SomeString'"
+            condtion is false when property has 0 , "". 
+-->
+<!-- Show content if showHead is true -->
+<h4 *ngIf="showHead">Show content</h4>
+<!-- Show content if showCities is true. Else show 'noCities' template -->
+<h4 *ngIf="showCities; else noCities">{{ showCities }}</h4>
+<!-- Show content if showCities is true. Else show 'noCities' template.
+     The difference between this and the previous one is that this will show the content of 'Cities' template
+     when showCities is true. -->
+<h4 *ngIf="!showCities; then Cities; else noCities"></h4>
+<!-- Template for 'Cities' -->
+<ng-template #Cities>
+  <h5>Cities list : {{ showCities }}</h5>
+</ng-template>
+
+<!-- Div element shows the content by default even condition is true or false -->
+<div #Cities>
+  <h5>Cities list : {{ showCities }}</h5>
+</div>
+
+<!-- Template for 'noCities' -->
+<ng-template #noCities> No cities available </ng-template>
+
+<!--
+(1.2).ngFor =>  Loop an array to show in HTML template
+-->
+<table [border]="1">
+  <tr>
+    <td>content</td>
+    <td>index</td>
+    <td>even</td>
+    <td>odd</td>
+    <td>start</td>
+    <td>last</td>
+  </tr>
+  <tr
+    *ngFor="
+      let m of showMobiles;
+      index as i;
+      even as e;
+      odd as o;
+      first as f;
+      last as l
+    "
+  >
+    <td>{{ m }}</td>
+    <td>{{ i }}</td>
+    <td>{{ e }}</td>
+    <td>{{ o }}</td>
+    <td>{{ f }}</td>
+    <td>{{ l }}</td>
+  </tr>
+</table>
+
+<!-- 
+    (1.3).ngSwitch is used to show / hide the DOM elements based on condition
+-->
+<h2 style="text-align: center">ngSwitch</h2>
+Enter the mathematical operator:<input type="text" [(ngModel)]="op" />
+<div [ngSwitch]="op">
+  <div *ngSwitchCase="'+'">{{ num1 }} + {{ num2 }} = {{ num1 + num2 }}</div>
+  <div *ngSwitchCase="'-'">{{ num1 }} - {{ num2 }} = {{ num1 - num2 }}</div>
+  <div *ngSwitchCase="'*'">{{ num1 }} * {{ num2 }} = {{ num1 * num2 }}</div>
+  <div *ngSwitchCase="'/'">{{ num1 }} / {{ num2 }} = {{ num1 / num2 }}</div>
+  <div *ngSwitchDefault>Invalid Operator</div>
+</div>
+
+<!--
+(2). Attribute directives : Change the appearence or behaviour of an element, component or another directive.
+
+   NgClass , NgStyle , NgModel
+
+   How to create custom Attribute Directive :
+    
+     constructor(e:ElementRef) {
+    //Every time object created for a tag which has this custom_directive,
+    //These, modifications are done.
+     console.log(e);
+     e.nativeElement.style.border="2px solid red";
+     e.nativeElement.style.background="blue";
+     e.nativeElement.set
+   }
+
+//STEPS TO FOLLOW:
+
+   //(1). Create a custom Attribute directive by using the command ng g d Custom_Directive_Name
+//     Use this custom directive in html element as follows
+//(2). <h1 appCustomDirective>This is para</p>
+//   Custom_DIrective constructor will be called when using Custom_Directive in tag. Changes applied.
+-->
+
+<!-- Difference between <ng-container><ng-template><ng-content>
+    
+   (1). ng-container: Displays the content only and this results in increasing performance.
+                      <ng-container></ng-container>
+                      If we use <ng-container> instead of <div>, it will display only the content.
+                      If we use <div>, It displays the content along with <tag>, It reduce the performance.
+                <div *ngFor="let std of students">{{std}}</div> 
+                    i.e, <div>std1</div> <div>std1</div>...<div>stdn</div>
+                <ng-container *ngFor="let std of students">{{std}}</ng-container>
+                     i.e, std1 std2 ....stdn
+                     
+    (2). ng-template : The content b/w <ng-template> tags is not displayed by default.
+                        <ng-template></ng-template>
+                        ng-template is active by linking that tag with structural directive.
+                   EX: <h4 *ngIf = "showCities; then Cities else noCities"></h4>
+                        <ng-template #Cities>
+                        <h5>Cities list : {{showCities}}</h5>
+                        </ng-template>        
+                        
+                        
+    (3). ng-content : The data between child component tags is appears 
+                        when <ng-content></ng-Content> directive used in child component.html.
+    If you use multiple <ng-content> directives, it displays only once where last directive is used.
+
+        EX: In Parent.html
+          <app-ng-child>
+             <ul>
+                <li>list1</li>
+                <li>list2</li>
+                <li>list3</li>
+             </ul> 
+            </app-ng-child>
+             
+            In child.html,
+            <ng-content></ng-content>    
+             
+-->

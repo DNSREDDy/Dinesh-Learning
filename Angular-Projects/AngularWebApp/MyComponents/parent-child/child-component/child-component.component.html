@@ -1,0 +1,12 @@
+<h5>{{childTitle}}</h5>
+<ul *ngFor="let uno of userNo">
+    <li>{{uno}}</li>
+</ul>
+
+
+<button (click) = passToParent()>send</button>
+<input type="text" (input) = "updateMessage($event)">
+<h5>Input:{{eventMessage}}</h5>
+<!-- 
+<button (click)="check()">check</button>
+{{parentData}} -->

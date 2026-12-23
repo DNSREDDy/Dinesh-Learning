@@ -1,0 +1,13 @@
+<div *ngFor="let p of products | async">
+  <ul>
+    <li>{{ p.id }}</li>
+    <li>{{ p.title }}</li>
+    <li>{{ p.price }}</li>
+  </ul>
+</div>
+
+<div>
+  {{ myObData }}
+</div>
+
+<button (click)="SubScribeTomyObs1()">SubscribeToObservable</button>

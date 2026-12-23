@@ -1,0 +1,12 @@
+<!--ROUTING is used to navigate from one component to another component in angular
+    (1) Configuring the routes: which component should be load.
+        Eg :const routes =  [{path:'PathName' , component:ComponentName} , {} ,{}].
+             Import the RouterModule and declare in imports.
+             RouterModule.forroot(routes).
+
+    (2) Adding Router Outlet: Where the component is load.
+    (3) Add routing links in the template {Use routerLink attribute innstead of href(routerLink = '/home')}
+-->
+<app-routing-links></app-routing-links>
+<!-- router-outlet directive displays the component that you selected -->
+<router-outlet></router-outlet>

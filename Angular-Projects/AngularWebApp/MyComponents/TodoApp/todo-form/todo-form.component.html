@@ -1,0 +1,17 @@
+
+<div class="text-center text-primary">To do App in Angular</div>
+<div class="row">
+    <div class="col-6">
+        <div class="form-group">
+            <label for="newTask">Add New</label>
+            <input type="text" class="form-control" id="newTask" [(ngModel)] = 'todoInput'>
+        </div>
+    </div>
+    <div class="col-3 mt-4">
+        <button class="btn btn-success" [disabled]="!todoInput.length" (click)="addTodo()">Add</button>
+    </div>
+    <div class="col-3 mt-4">
+        <button class="btn btn-danger" [disabled]="!todoInput.length" (click)="resetTodo()">Reset</button>
+    </div>
+</div>
+

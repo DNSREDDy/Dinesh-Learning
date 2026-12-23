@@ -1,0 +1,23 @@
+<p>home-page works!</p>
+<a
+  type="button"
+  class="btn btn-outline-primary"
+  routerLink="homecomponent1"
+  routerLinkActive="active"
+  >Home1</a
+>
+<a
+  type="button"
+  class="btn btn-outline-primary"
+  routerLink="homecomponent2"
+  routerLinkActive="active"
+  >Home2</a
+>
+<router-outlet></router-outlet>
+<div *ngFor="let m of myMobiles" class="card">
+  <span>{{ m.Product }}</span>
+  <span><a [routerLink]="['/mobile', m.id]">Click here</a></span>
+</div>
+
+<!-- <input type="text" name="mobileName" ngModel #mobile = ngModel>
+<button type="submit" (click) ='AddMobile()'>Submit</button> -->

@@ -1,0 +1,27 @@
+<p>Employee Details</p>
+<!-- The content which is passed between the ng-child component tags is displayed using
+     <ng-content> directive. The 'select' attribute is used to select the content by class
+     name or id. -->
+<!-- The .eData class is used to select the content from parent component. -->
+<ng-content select=".eData"></ng-content>
+<p>Employee Details</p>
+<!-- The #sData class is used to select the content from parent component. -->
+<ng-content select="#sData"></ng-content>
+<p>Student Details</p>
+
+<ng-content select=".eList"></ng-content>
+<ng-content select=".sList"></ng-content>
+
+<div>
+  <ul class="list-group">
+    <li *ngFor="let person of list" class="list-group-item">
+      {{ person }}
+    </li>
+  </ul>
+</div>
+
+<!--This <ng-content> directive is to display the content which is passed between ng-child component tags
+     from parent component. It is mandatory to use <ng-content> directive in the child component
+     to display the content from the parent.
+-->
+<ng-content></ng-content>

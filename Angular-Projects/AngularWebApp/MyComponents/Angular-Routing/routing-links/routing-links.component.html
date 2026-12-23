@@ -1,0 +1,29 @@
+<!-- <a type="button" class="btn btn-outline-primary" routerLink = '/home'>Home</a>
+<a type="button" class="btn btn-outline-primary" routerLink = '/aboutus'>About Us</a>
+<a type="button" class="btn btn-outline-primary" routerLink = '/contactus'>Contact Us</a> -->
+
+<a type="button" class="btn btn-outline-primary" routerLink="/home">Home</a>
+<a type="button" class="btn btn-outline-primary" routerLink="/AllProducts"
+  >AllProducts</a
+>
+<a
+  type="button"
+  class="btn btn-outline-primary"
+  routerLink="/AllProducts"
+  routerLinkActive="active"
+  [queryParams]="{ category: 'Mobile' }"
+  >Mobiles</a
+>
+<a
+  type="button"
+  class="btn btn-outline-primary"
+  routerLink="/AllProducts"
+  [queryParams]="{ category: 'Electronics' }"
+  routerLinkActive="active"
+  >Electronics</a
+>
+<button (click)="Mobile3()">Mobile-3</button>
+<button (click)="NavigateToMobiles()">Mobiles</button>
+
+<!-- <button [routerLink]="['home' , 3 , 'dinesh']" 
+    [queryParams] = "[{'pageno':1 }, {'name':'Dinesh'}]">    navigate      </button> -->
