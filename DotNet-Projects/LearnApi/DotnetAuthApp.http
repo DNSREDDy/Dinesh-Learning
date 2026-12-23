@@ -1,6 +1,0 @@
-@DotnetAuthApp_HostAddress = http://localhost:5005
-
-GET {{DotnetAuthApp_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
